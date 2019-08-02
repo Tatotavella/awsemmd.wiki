@@ -1,4 +1,4 @@
-This guide will show you how to set up a Constant pH Simulation in AWSEM. During this type of simulation the charge of certain residues will change in response to global pH (set up as a parameter) and local environment. It is assumed that you know how to run a basic AWSEM simulation and in particular that you are familiar with the AWSEM Electrostatics module.  
+This guide will show you how to set up a Constant pH Simulation in AWSEM. During this type of simulation the charge of certain residues will change in response to global pH (set up as a parameter) and local environment. By default we assume that residues E,D,K,R and H are the ones that modify its charge during the simulation but it can be easily modified. It is assumed that you know how to run a basic AWSEM simulation and in particular that you are familiar with the AWSEM Electrostatics module.  
 
 To run a Constant pH simulation in AWSEM you have to activate the module called H+AWSEM. You can do that by adding the following to the file fix_backbone_coeff.data  
 
@@ -37,7 +37,9 @@ Non Polar Penalty Strength
 Non Polar Penalty Decay  
 Non Polar Penalty Cutoff Neighbors  
   
-For starters, the most important numbers are the first three: pH, freqMC and freqOUT. The first one sets the pH at which the simulation is going to be run. The second one sets the frequency at which charges are attempted to change. The algorithm to make this decision is the Metropolis-Monte Carlo. Then, freqOUT regulates the frequency at which information is written to the output files MC.state and MC.log.
+The most important numbers are the first three: pH, freqMC and freqOUT. The first one sets the pH at which the simulation is going to be run. The second one sets the frequency at which charges are attempted to change. The algorithm to make this decision is the Metropolis-Monte Carlo. Then, freqOUT regulates the frequency at which information is written to the output files MC.state and MC.log.
+
+Besides turning the H+AWSEM module ON you have to turn the Electrostatics module also.
 
 
 
